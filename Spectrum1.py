@@ -1,3 +1,5 @@
+import matplotlib
+matplotlib.use('TkAgg')  #
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
@@ -6,7 +8,8 @@ import adi
 # ==========================================
 # 1. PLUTOSDR CONFIGURATION
 # ==========================================
-sdr = adi.Pluto("ip:192.168.2.1")
+#192.168.1.10 for ubuntu(ethernet)
+sdr = adi.Pluto("ip:192.168.1.10")
 
 # Radio Settings
 sample_rate = int(20e6)         # 20 MHz sample rate
