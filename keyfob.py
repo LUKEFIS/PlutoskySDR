@@ -11,7 +11,7 @@ sdr = adi.ad9361(uri="ip:192.168.1.10")
 plt.style.use('ggplot')
 
 # 2. Configure RF parameters for maximum weak-signal sensitivity
-sample_rate = 4e6       # 4 MHz sample rate
+sample_rate = 1e6       # 4 MHz sample rate
 center_freq = 0.315e9   # 315 MHz target frequency
 rx_gain = 50            # Increased manual RX gain (up from 35) to pull in weaker distant signals
 
@@ -19,7 +19,7 @@ sdr.sample_rate = int(sample_rate)
 sdr.rx_lo = int(center_freq)
 sdr.rx_mode = "manual"
 sdr.rx_hardwaregain_chan0 = rx_gain
-sdr.rx_buffer_size = 2**18
+sdr.rx_buffer_size = 2**20
 
 # 3. Setup Interactive Plotting & Trigger State
 plt.ion()
@@ -42,7 +42,7 @@ ax.grid(True, alpha=0.5)
 print("Monitoring 315 MHz with high sensitivity... (Press Ctrl+C to stop)")
 
 power_history = []
-trigger_threshold_db = 4.5  # Lowered from 10.0 dB to catch much fainter transmissions
+trigger_threshold_db = 1  # Lowered from 10.0 dB to catch much fainter transmissions
 cooldown = 0
 
 try:
@@ -59,7 +59,7 @@ try:
         current_max_power = np.max(s_dbfs)
 
         # Build rolling average of background noise floor
-        if len(power_history) < 50:
+        if len(power_history) < 5:
             power_history.append(current_max_power)
         else:
             avg_background = np.mean(power_history)

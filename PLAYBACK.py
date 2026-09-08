@@ -4,7 +4,7 @@ import numpy as np
 import scipy.io.wavfile as wavfile
 
 # Configuration
-target_sample_rate = 44100  # Standard audio sample rate (Hz)
+target_sample_rate = 16000  # Standard audio sample rate (Hz)
 
 # Find the latest recorded key fob text file
 list_of_files = glob.glob("key_fob_*.txt")
